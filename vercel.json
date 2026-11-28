@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/api/:ruta*", "destination": "/api/express?__arte_ruta=:ruta*" },
+    { "source": "/talleres", "destination": "/index.html" },
+    { "source": "/talleres/:id([^/.]+)", "destination": "/index.html" },
+    { "source": "/talleres/:id/preinscripcion/:sesionId", "destination": "/index.html" },
+    { "source": "/comprobante", "destination": "/index.html" },
+    { "source": "/organizador", "destination": "/index.html" }
+  ]
+}

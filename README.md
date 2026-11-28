@@ -34,7 +34,7 @@ Los talleres se basan en carteles publicados. Las fechas y los cupos de las sesi
 | `frontend/src/components/` | Componentes reutilizables de React. |
 | `frontend/src/services/` | Consultas a la API desde el navegador. |
 | `frontend/src/assets/` y `frontend/public/talleres/` | Ilustraciones de la aplicación y fotos del catálogo. |
-| `backend/src/server.js` y `backend/src/routes/` | API y rutas de preinscripción y confirmación. |
+| `backend/src/app.js` y `backend/src/routes/` | API y rutas de preinscripción y confirmación. |
 | `backend/src/data/talleres.js` | Datos de talleres y sesiones de ejemplo. |
 | `backend/src/services/` | Consulta de cupos y envío del comprobante. |
 | `backend/db/schema.sql` | Esquema e índice de PostgreSQL. |
@@ -55,7 +55,7 @@ cp backend/.env.example backend/.env
 3. Desde la raíz, inicia la API con `npm run dev:api`. En otra terminal, inicia React con `npm run dev:web`.
 4. Abre la dirección que imprime Vite. En desarrollo, las peticiones a `/api` se redirigen a Express en el puerto 3001.
 
-Usa `npm run build` para compilar React. Ese comando genera `frontend/dist`. En un despliegue, el frontend debe poder llegar a la API de Express a través de `/api`.
+Usa `npm run build` para compilar React. Ese comando genera `frontend/dist`. En Vercel, el frontend y la API se publican bajo el mismo dominio.
 
 ## Cómo probar el correo y el cupo
 
@@ -76,6 +76,15 @@ También usé Codex como apoyo para implementar los avances por etapas. Dividimo
 
 - **Repositorio:** [andreacit/arte-a-la-vuelta](https://github.com/andreacit/arte-a-la-vuelta).
 - **Sitio publicado:** enlace pendiente de despliegue.
+
+### Despliegue en Vercel
+
+1. Crea una base PostgreSQL persistente e inicializa su esquema con `backend/db/schema.sql` en el editor SQL del proveedor. También puedes ejecutar `npm run db:init` desde un entorno con acceso a esa base.
+2. Importa este repositorio en Vercel con la rama `main` y la raíz del repositorio como directorio base. `vercel.json` define la compilación y publica `frontend/dist`. Las solicitudes `/api` se atienden en una función de Node.js que reutiliza Express.
+3. En las variables de producción de Vercel, configura `DATABASE_URL`, `ORGANIZADOR_CLAVE` y las variables SMTP que documentamos arriba. Usa una clave del panel distinta de la de la vista previa local.
+4. Despliega y comprueba que puedas abrir una ficha por URL directa, registrar una preinscripción, recibir su folio por correo y confirmar el lugar desde el panel.
+
+Para alojar la aplicación en un servidor Node.js convencional, compila con `npm ci --include=dev && npm run build` y arranca con `NODE_ENV=production npm start`. En ese modo Express sirve el frontend compilado y respeta el valor de `PORT`.
 
 ## Conclusión
 
