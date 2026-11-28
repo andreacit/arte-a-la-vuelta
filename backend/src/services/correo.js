@@ -23,7 +23,7 @@ export async function enviarComprobante({ correo, folio, taller, sesion, indicac
     const envio = await transport.sendMail({
       from: SMTP_FROM,
       to: correo,
-      subject: `Preinscripción de prueba · ${folio}`,
+      subject: 'Arte a la Vuelta - Confirmación de tu preinscripción',
       text: [
         `Folio: ${folio}`,
         `Taller: ${taller.nombre}`,
