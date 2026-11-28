@@ -75,7 +75,7 @@ También usé Codex como apoyo para implementar los avances por etapas. Dividimo
 ## Repositorio y despliegue
 
 - **Repositorio:** [andreacit/arte-a-la-vuelta](https://github.com/andreacit/arte-a-la-vuelta).
-- **Sitio publicado:** enlace pendiente de despliegue.
+- **Sitio publicado:** [Arte a la Vuelta en Vercel](https://arte-a-la-vuelta.vercel.app/).
 
 ### Despliegue en Vercel
 
@@ -85,6 +85,16 @@ También usé Codex como apoyo para implementar los avances por etapas. Dividimo
 4. Despliega y comprueba que puedas abrir una ficha por URL directa, registrar una preinscripción, recibir su folio por correo y confirmar el lugar desde el panel.
 
 Para alojar la aplicación en un servidor Node.js convencional, compila con `npm ci --include=dev && npm run build` y arranca con `NODE_ENV=production npm start`. En ese modo Express sirve el frontend compilado y respeta el valor de `PORT`.
+
+## Evidencias de funcionamiento
+
+### Catálogo de talleres
+
+![Catálogo con filtros por municipio, disciplina y tipo de organizador](evidencias/catalogo.png)
+
+### Comprobante de preinscripción
+
+![Comprobante de prueba con folio, taller, sesión y sede de referencia](evidencias/preinscripcion.png)
 
 ## Conclusión
 
